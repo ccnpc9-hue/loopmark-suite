@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_metrics/
+Sitemap: https://knit.loopmark-tools.workers.dev/sitemap.xml

@@ -1,0 +1,16 @@
+{
+  "name": "ember-aether",
+  "version": "0.3.0",
+  "private": true,
+  "description": "星烬双生 · 离线单机法术生存游戏",
+  "scripts": {
+    "build": "node tools/pack.cjs",
+    "test": "node tests/combat.cjs && node tests/arcana.cjs && node tests/party.cjs && node tests/controls.cjs && node tests/journey.cjs && node tests/effects.cjs && node tests/audio.cjs && node tests/radiance.cjs && node tests/six.cjs",
+    "balance": "node tests/balance.cjs",
+    "preview": "node tools/record.cjs tests/capture --six"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "prettier": "3.6.2"
+  }
+}

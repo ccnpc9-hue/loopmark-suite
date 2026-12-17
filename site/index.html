@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--meta--><link rel="canonical" href="https://knit.loopmark-tools.workers.dev/"><script defer src="count.js"></script><!--endmeta--><title>Decrease Evenly Knitting Calculator &amp; Step Tracker | Loopmark</title>
+<meta name="description" content="Enter starting and target stitches. Get evenly spaced k2tog instructions for one row or round, check off steps and resume on your phone.">
+<link rel="stylesheet" href="style.css">
+<header><strong><svg viewBox="0 0 40 40" width="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="19" cy="21" r="15"/><path d="M5 25Q14 11 30 11M9 31Q14 18 34 16M14 35Q16 23 34 21M8 11L14 16M13 7L19 13M20 25L30 31M17 30L25 35M25 10L31 2M30 13L38 6"/></svg>Loopmark</strong> Knitting tools</header>
+<main>
+<div class="intro">
+<h1>Decrease evenly</h1>
+<p>Plan one knit row or round, then follow along stitch by stitch.</p>
+<svg class="swatch" viewBox="0 0 270 115" aria-hidden="true">
+<defs><pattern id="v" width="18" height="19" patternUnits="userSpaceOnUse"><path d="M2 1Q1 12 9 18Q17 12 16 1" fill="none" stroke="#446eae" stroke-width="5" stroke-linecap="round"/></pattern></defs>
+<g transform="rotate(-6 135 60)"><path d="M2 93C47 123 36 69 10 86S40 107 54 84M180 86C205 63 210 120 242 95S223 68 223 86S250 103 268 78" fill="none" stroke="#446eae" stroke-width="4"/>
+<path d="M27 29H208L229 33L208 37H27" fill="#c88147"/><circle fill="#ab6036" cx="23" cy="33" r="8"/>
+<rect x="54" y="19" width="126" height="77" fill="url(#v)"/>
+<path d="M128 39Q127 50 135 56Q143 50 142 39" stroke="#ed9162" fill="none" stroke-width="5" stroke-linecap="round"/></g></svg>
+</div>
+<div class="grid">
+<form novalidate>
+<h2>Your stitches</h2>
+<div class="toggle">
+<label><input type="radio" name="mode" value="round" checked><span>In the round</span></label>
+<label><input type="radio" name="mode" value="flat"><span>Flat row</span></label>
+</div>
+<div class="numbers">
+<label>Start with<input id="start" inputmode="numeric" placeholder="108" required></label>
+<label>Finish with<input id="end" inputmode="numeric" placeholder="103" required></label>
+</div>
+<p id="error" role="alert"></p>
+<button class="primary">Build my plan <span>→</span></button>
+<button type="button" id="example">Try example · 108 to 103</button>
+<aside><b>How to read your plan</b><p>K19 means knit 19 stitches. K2tog means knit the next two together as one. Each K2tog removes one stitch.</p>
+Plain knit stitches only. No reserved edges or pattern repeats.</aside>
+</form>
+<section id="plan" tabindex="-1" aria-label="Knitting plan">
+<div class="line"><h2 id="summary"></h2><small id="badge"></small></div>
+<p id="count"></p>
+<div class="focus">
+<div aria-live="polite"><div id="step"></div><h3 id="action"></h3><div id="remaining"></div></div>
+<progress></progress>
+<div class="line"><button id="undo">↶ Undo</button><button class="primary" id="next">✓ Step done</button></div>
+</div>
+<div class="line"><h2>Full instructions</h2><button id="reset">Restart</button></div>
+<ol></ol>
+</section>
+</div>
+<footer><span id="memory"></span><button id="clear">Clear plan</button></footer><!--notice--><div class="privacy">Through Dec 30, 2026 (UTC+8), we count visits, custom runs and key actions by traffic source. A tab flag prevents repeat counts. No input values are sent. <a href="/?no_count=1">Open without counting</a></div><!--endnotice-->
+</main>
+<script src="plan.js"></script><script src="app.js"></script>
+</html>

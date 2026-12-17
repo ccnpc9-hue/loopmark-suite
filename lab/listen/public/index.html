@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <!--meta--><link rel="canonical" href="https://listen.loopmark-tools.workers.dev/"><script defer src="count.js"></script><!--endmeta--><title>Audiobook speed calculator | Listenline</title><meta name="description" content="Find the daily listening time you need before your loan expires. Compare speeds against the time you actually have.">
+ <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+ <body class="listen"><header><b><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><path d="M2 22V15a14 14 0 0128 0v7h-4v-7a10 10 0 00-20 0v7z"/><rect x="2" y="16" width="8" height="13" rx="4"/><rect x="22" y="16" width="8" height="13" rx="4"/></svg>Listenline</b><span>Runs in your browser</span></header>
+ <main><div class="hero"><small>Listening planner / Borrowed books</small><h1>Audiobook speed calculator</h1><p>Find the daily listening time you need before your loan expires. Compare speeds against the time you actually have.</p></div>
+ <div class="layout"><form novalidate autocomplete="off"><div class="bar"><h2>Inputs</h2><button type="button" id="example">Load example</button></div>
+ <div class="row "><div><label for="hr">Hours left at 1×</label><input id="hr" inputmode="numeric" value="11"></div><div><label for="min">Minutes left</label><input id="min" inputmode="numeric" value="30"></div></div>
+<div class="row "><div><label for="speed">Playback speed</label><input id="speed" inputmode="decimal" value="1.5"></div><div><label for="days">Listening days</label><input id="days" inputmode="numeric" value="7"></div></div>
+<div><label for="budget">Minutes available each day</label><input id="budget" inputmode="numeric" value="60"></div>
+<p class="hint">Count only days you can listen before the exact return time. Leave out any days you plan to skip.</p><p role="alert" id="error"></p><button class="primary">Plan my listening <span>→</span></button></form>
+ <section tabindex="-1"><div class="bar"><h2>Your daily target</h2><em>Example</em></div>
+ <div id="out" aria-live="polite"></div><button id="save" hidden>↓ Download</button></section></div>
+ <article><div><h3>Is the player already showing adjusted time?</h3><p>Use the remaining duration at normal speed. If your player changes the time remaining when you adjust speed, switch back to 1× first.</p></div><div><h3>How much time should I set aside?</h3><p>Divide remaining minutes by playback speed and available days. Daily targets round up to the next minute. Breaks and rewinds take extra time.</p></div></article>
+ </main><footer>Listenline &nbsp; / &nbsp; No account, ads or uploads. Your inputs stay on this device.</footer><!--notice--><div class="privacy">Through Dec 30, 2026 (UTC+8), we count visits, custom runs and key actions by traffic source. A tab flag prevents repeat counts. No input values are sent. <a href="/?no_count=1">Open without counting</a></div><!--endnotice--></body></html>

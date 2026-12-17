@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "wrangler": "^4.174.0"
+  }
+}

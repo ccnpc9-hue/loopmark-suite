@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <!--meta--><link rel="canonical" href="https://frames.loopmark-tools.workers.dev/"><script defer src="count.js"></script><!--endmeta--><title>Picture hanging calculator | Framewise</title><meta name="description" content="Space different frame widths evenly and get each hook position from the left edge of your wall.">
+ <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+ <body class="frames"><header><b><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 5h11v21H2zM18 9h12v15H18z"/></svg>Framewise</b><span>Runs in your browser</span></header>
+ <main><div class="hero"><small>Gallery walls / Single row</small><h1>Picture hanging calculator</h1><p>Space different frame widths evenly and get each hook position from the left edge of your wall.</p></div>
+ <div class="layout"><form novalidate autocomplete="off"><div class="bar"><h2>Inputs</h2><button type="button" id="example">Load example</button></div>
+ <div class="row "><div><label for="wall">Wall width</label><input id="wall" inputmode="decimal" value="120"></div><div><label for="unit">Unit</label><select id="unit"><option>in</option><option>cm</option></select></div></div>
+<div><label for="widths">Frame widths · left to right</label><input id="widths" inputmode="text" value="18, 24, 16, 20"></div>
+<p class="hint">Enter up to 16 widths separated by commas. Use decimals for fractions.</p>
+<div><label for="hooks">Hook offsets from each left edge (optional)</label><input id="hooks" inputmode="text" value=""></div>
+<p class="hint">Leave blank for centered hooks. For off-center hooks enter one distance per frame, e.g. 8, 12, 7, 10.</p>
+<div><label for="mode">Spacing</label><select id="mode"><option>Equal gaps including ends</option><option>Fixed end margins</option></select></div>
+<div><label for="margin">Each end margin · fixed mode only</label><input id="margin" inputmode="decimal" value="6"></div><p role="alert" id="error"></p><button class="primary">Map my wall <span>→</span></button></form>
+ <section tabindex="-1"><div class="bar"><h2>Hanging plan</h2><em>Example</em></div>
+ <div id="out" aria-live="polite"></div><button id="save" hidden>↓ Download</button></section></div>
+ <article><div><h3>Where do I mark the wall?</h3><p>Measure every mark from the same left edge to avoid adding rounding errors. The table gives horizontal positions for one hanging point per frame. Height is up to you.</p></div><div><h3>How are the gaps calculated?</h3><p>For equal spacing, subtract all frame widths from the wall width and divide by the number of frames plus one. Fixed margins leave only the internal gaps to divide.</p></div></article>
+ </main><footer>Framewise &nbsp; / &nbsp; No account, ads or uploads. Your inputs stay on this device.</footer><!--notice--><div class="privacy">Through Dec 30, 2026 (UTC+8), we count visits, custom runs and key actions by traffic source. A tab flag prevents repeat counts. No input values are sent. <a href="/?no_count=1">Open without counting</a></div><!--endnotice--></body></html>

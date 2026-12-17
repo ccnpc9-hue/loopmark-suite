@@ -1,0 +1,7 @@
+{
+  "name": "magic",
+  "assets": {"directory": "./public"},
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-12-01"
+}

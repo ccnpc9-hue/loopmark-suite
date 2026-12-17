@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <!--meta--><link rel="canonical" href="https://lists.loopmark-tools.workers.dev/"><script defer src="count.js"></script><!--endmeta--><title>Compare two lists | Rowpair</title><meta name="description" content="Find missing items and extra copies, even when a value appears in both lists. See the exact source rows to check.">
+ <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+ <body class="lists"><header><b><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><path d="M1 3h13v7H1zm17 0h13v7H18zM1 13h13v7H1zm17 0h13v7H18zM1 23h13v7H1z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M18 26l4 4 8-9"/></svg>Rowpair</b><span>Runs in your browser</span></header>
+ <main><div class="hero"><small>Spreadsheet tools / Reconciliation</small><h1>Compare two lists</h1><p>Find missing items and extra copies, even when a value appears in both lists. See the exact source rows to check.</p></div>
+ <div class="layout"><form novalidate autocomplete="off"><div class="bar"><h2>Inputs</h2><button type="button" id="example">Load example</button></div>
+ <div class="row "><div><label for="left">List A</label><textarea spellcheck="false" id="left" rows="7">Paper
+Ink
+Ink
+Tape
+Clip</textarea></div><div><label for="right">List B</label><textarea spellcheck="false" id="right" rows="7">ink
+Paper
+Tape
+Tape
+Pen</textarea></div></div>
+<p class="hint">One item per line. Blank rows count toward line numbers but are not compared.</p>
+<div class="row "><div><label for="a">A starts at row</label><input id="a" inputmode="numeric" value="1"></div><div><label for="b">B starts at row</label><input id="b" inputmode="numeric" value="1"></div></div>
+<label><input id="ignore" type="checkbox" checked>Ignore case</label><label><input id="trim" type="checkbox" checked>Trim outer spaces</label><p role="alert" id="error"></p><button class="primary">Compare rows <span>→</span></button></form>
+ <section tabindex="-1"><div class="bar"><h2>Unmatched rows</h2><em>Example</em></div>
+ <div id="out" aria-live="polite"></div><button id="save" hidden>↓ Download</button></section></div>
+ <article><div><h3>How do duplicates match?</h3><p>Each occurrence in A pairs with the earliest unused match in B. If A has three copies and B has one, you will see the last two rows from A. Order does not need to match.</p></div><div><h3>Working from a spreadsheet?</h3><p>Paste a single column from each sheet. If the data begins at A7, set the starting row to 7. Each side supports up to 20,000 lines. The text download includes every unmatched row.</p></div></article>
+ </main><footer>Rowpair &nbsp; / &nbsp; No account, ads or uploads. Your inputs stay on this device.</footer><!--notice--><div class="privacy">Through Dec 30, 2026 (UTC+8), we count visits, custom runs and key actions by traffic source. A tab flag prevents repeat counts. No input values are sent. <a href="/?no_count=1">Open without counting</a></div><!--endnotice--></body></html>

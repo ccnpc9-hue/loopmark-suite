@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_metrics/
+Sitemap: https://bake.loopmark-tools.workers.dev/sitemap.xml

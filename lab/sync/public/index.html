@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <!--meta--><link rel="canonical" href="https://sync.loopmark-tools.workers.dev/"><script defer src="count.js"></script><!--endmeta--><title>SRT subtitle sync | Cuecheck</title><meta name="description" content="Fix subtitles that drift out of sync using two matching lines. Check a third line in the middle before downloading.">
+ <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+ <body class="sync"><header><b><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><rect x="1" y="5" width="30" height="22" rx="5"/><path stroke="white" stroke-width="2" d="M6 16h8m3 0h9M6 21h20"/></svg>Cuecheck</b><span>Runs in your browser</span></header>
+ <main><div class="hero"><small>Subtitle timing / Drift correction</small><h1>SRT subtitle sync</h1><p>Fix subtitles that drift out of sync using two matching lines. Check a third line in the middle before downloading.</p></div>
+ <div class="layout"><form novalidate autocomplete="off"><div class="bar"><h2>Inputs</h2><button type="button" id="example">Load example</button></div>
+ <div><label for="srt">Subtitle text · paste numbered SRT</label><textarea spellcheck="false" id="srt" rows="5">1
+00:00:10,000 --> 00:00:12,000
+Ready?
+
+2
+00:05:10,000 --> 00:05:13,000
+Take a look.
+
+3
+00:10:10,000 --> 00:10:11,500
+Here we go.</textarea></div>
+<p class="hint">Match a cue number to the moment its dialogue starts in the video. Use HH:MM:SS.mmm or seconds.</p>
+<div class="row "><div><label for="first">Early cue #</label><input id="first" inputmode="numeric" value="1"></div><div><label for="ta">Actual start</label><input id="ta" inputmode="text" value="00:00:11.000"></div></div>
+<div class="row "><div><label for="last">Late cue #</label><input id="last" inputmode="numeric" value="3"></div><div><label for="tb">Actual start</label><input id="tb" inputmode="text" value="00:10:13.000"></div></div>
+<div class="row "><div><label for="mid">Check cue #</label><input id="mid" inputmode="numeric" value="2"></div><div><label for="tc">Actual start</label><input id="tc" inputmode="text" value="00:05:12.000"></div></div>
+<p class="hint">The middle check is optional. Clear both check fields to skip it.</p><p role="alert" id="error"></p><button class="primary">Preview timing <span>→</span></button></form>
+ <section tabindex="-1"><div class="bar"><h2>Timing report</h2><em>Example</em></div>
+ <div id="out" aria-live="polite"></div><button id="save" hidden>↓ Download</button></section></div>
+ <article><div><h3>Why use two cues?</h3><p>A constant delay moves every subtitle by the same amount. Two anchors also correct gradual changes in speed. Choose cues as far apart as possible.</p></div><div><h3>What if the middle is wrong?</h3><p>A check more than 250 ms off is flagged for review. A missing scene or ad break can cause a sudden jump. Use matching cuts or fix each section separately. Keep your original file.</p></div></article>
+ </main><footer>Cuecheck &nbsp; / &nbsp; No account, ads or uploads. Your inputs stay on this device.</footer><!--notice--><div class="privacy">Through Dec 30, 2026 (UTC+8), we count visits, custom runs and key actions by traffic source. A tab flag prevents repeat counts. No input values are sent. <a href="/?no_count=1">Open without counting</a></div><!--endnotice--></body></html>
