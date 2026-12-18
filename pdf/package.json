@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node check.cjs"
+  },
+  "name": "parcel-pdf",
+  "private": true
+}

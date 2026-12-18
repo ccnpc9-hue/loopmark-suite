@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-APP_HASH'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; worker-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Split PDF by file size &amp; keep pages together | Parcel PDF</title>
+<meta name="description" content="Combine PDFs and pictures, rotate or extract pages, and split by exact file size. Keep related pages together. No file uploads, accounts or watermarks.">
+<style>/*CSS*/</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#5646da"/><path fill="white" d="M11 9h13l6 6v14a2 2 0 0 1-2 2H11z"/><path fill="#b4acf9" d="M24 9v6h6z"/><path d="M10 18h13M10 23h9M10 28h5" stroke="#5646da" stroke-width="3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15m-9 4v7m4-7v7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+</svg>
+<header><div class="wrap bar"><div class="brand"><svg width="37" height="37"><use href="#logo"/></svg>Parcel PDF</div><div class="nav"><button id="help">How it works</button><span class="secure"><svg class="i"><use href="#lock"/></svg>On-device only</span></div></div></header>
+<main class="wrap">
+<div id="intro"><h1>Make your PDFs <span>fit.</span></h1><p>Combine files, arrange pages and split by size without separating pages that belong together.</p></div>
+<div class="privacy"><svg aria-hidden="true" class="i"><use href="#lock"/></svg><div><b>100% local processing. No file uploads.</b> Your files stay in your browser. Once this page loads, you can disconnect and keep working.</div><button id="privacy">Privacy details</button></div>
+<div class="layout">
+<div>
+<input id="files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/jpeg,image/png" hidden>
+<div id="zone" class="panel">
+<div id="empty">
+<svg class="art" viewBox="0 0 260 154" aria-hidden="true">
+<ellipse cx="130" cy="141" rx="90" ry="8" fill="#e5e3f9"/>
+<g transform="rotate(-16 96 90)"><rect x="56" y="31" width="77" height="95" rx="7" fill="#b3a6ff" stroke="#9985ff"/><rect x="66" y="41" width="56" height="41" rx="3" fill="#eeeaff"/><circle cx="80" cy="53" r="5" fill="#ffab6d"/><path d="m66 78 14-15 12 8 10-14 20 21z" fill="#7663ea"/></g>
+<g transform="rotate(15 165 97)"><rect x="134" y="29" width="77" height="104" rx="7" fill="#ffb580" stroke="#ff9950"/><path d="M148 45h50m-50 10h41m-41 10h47" stroke="white" stroke-width="4"/></g>
+<path d="M96 91V15q0-6 6-6h46l21 21v65" fill="#fff" stroke="#6858ce" stroke-width="2"/><path d="M148 9v21h21" fill="#e6e1ff" stroke="#6858ce" stroke-width="2"/>
+<rect x="108" y="30" width="34" height="17" rx="4" fill="#ff745b"/><text x="125" y="42" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle" font-size="11">PDF</text>
+<path d="M109 58h45m-45 10h36" stroke="#c8c3f5" stroke-width="4"/>
+<path d="M43 81h59l10 10h40l10-10h56l-12 49q-2 9-11 9H66q-9 0-11-9Z" fill="#5946d9"/><path d="M45 83h56l10 10h42l10-10h53" fill="none" stroke="#9886ff" stroke-width="4"/>
+<path d="M112 115h38" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#6755e9" stroke-width="3" stroke-linecap="round"><path d="M34 41v14m-7-7h14m186-22v12m-6-6h12"/></g><circle cx="234" cy="77" r="4" fill="#ff9860"/>
+</svg>
+<h2>Drop files here</h2><p>PDF, JPG or PNG · 50 MB total · 120 pages</p>
+<button class="primary" id="pick"><svg class="i"><use href="#plus"/></svg>Choose files</button>
+<p class="local-note">Files open on your device only.</p>
+<button id="demo">Try a sample packet</button>
+</div>
+<div id="desk" hidden>
+<div class="bar"><h2 id="pageCount">Pages</h2><button id="more" class="light">+ Add files</button></div>
+<div id="edit"><button id="undo" title="Undo"><svg class="i"><use href="#back"/></svg>Undo</button><button id="rotate"><svg class="i"><use href="#turn"/></svg>Rotate</button><button id="remove"><svg class="i"><use href="#trash"/></svg>Delete</button><button id="all">Select all</button></div>
+<div class="row"><input id="range" aria-label="Select page numbers" placeholder="Pages, e.g. 1, 3-5"><button id="selectRange">Select</button><button id="extract">Keep only</button></div>
+<p id="selection"></p>
+<div id="grid"></div>
+<div class="bar"><button id="reset">Clear files</button><span>Drag to reorder or use arrows</span></div>
+</div>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="tips" id="tips"><div><b>01</b><h3>Arrange</h3><p>Merge PDFs and photos in any order.</p></div><div><b>02</b><h3>Keep together</h3><p>Link pages that must stay in one file.</p></div><div><b>03</b><h3>Verify</h3><p>Check actual file sizes before saving.</p></div></div>
+</div>
+<aside class="panel">
+<h2><svg class="i"><use href="#sliders"/></svg>Export settings</h2>
+<label for="mode">Output</label>
+<select id="mode"><option value="size">Split by file size</option><option value="fit">One PDF under a limit</option><option value="one">Merge into one PDF</option><option value="count">Split every N pages</option><option value="manual">Split at marked pages</option></select>
+<div id="cap"><label for="limit">Maximum per PDF</label>
+<div class="row"><input id="limit" type="number" min="0.01" max="100" step="any" value="5" inputmode="decimal"><select id="unit" aria-label="Size unit"><option>MB</option><option>KB</option></select></div>
+<div id="presets"><button>1 MB</button><button>2 MB</button><button class="active">5 MB</button><button>10 MB</button></div>
+<p id="hint"></p>
+</div>
+<div id="per" hidden><label for="each">Pages per file</label><input id="each" type="number" value="1" min="1" max="120"></div>
+<div id="manual" hidden><p>Choose “Cut” below the last page of each part.</p></div>
+<div class="line"></div>
+<label class="check"><input type="checkbox" id="shrink"><span>Compress as images</span></label>
+<p id="compression">Off by default. Keep original text and graphics.</p>
+<label for="name">File name</label><input id="name" value="My packet" maxlength="70" autocomplete="off" spellcheck="false">
+<button class="primary" id="build" disabled>Prepare PDFs <svg class="i"><use href="#arrow"/></svg></button>
+<p class="small">No sign-in · No watermarks</p>
+</aside></div>
+<section id="results" class="panel" hidden tabindex="-1"></section>
+<footer>Parcel PDF &nbsp; / &nbsp; No uploads or analytics. Clear files to reset this tab. Saved downloads stay on your device.</footer>
+</main>
+<dialog><div class="bar"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script type="module">/*APP*/</script></body></html>
